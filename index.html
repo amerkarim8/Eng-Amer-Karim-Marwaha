@@ -284,24 +284,47 @@
       S.fillText(String(m), k.x+Math.cos(ma)*k.r*1.55, k.y+Math.sin(ma)*k.r*1.55+3);
     }
 
-    /* papers fluttering on the desk */
+    /* papers lying flat on the desk, fluttering in the breeze */
     papers.forEach(function(p,idx){
-      var flap=Math.sin(t*(2+speed*2.2)+p.ph)*(speed*0.10);
-      var lift=speed*H*0.008*Math.abs(Math.sin(t*(3+speed)+p.ph));
+      var flap=Math.sin(t*(2+speed*2.2)+p.ph)*(speed*0.06);
+      var lift=speed*H*0.004*Math.abs(Math.sin(t*(3+speed)+p.ph));
+      var cx=W*p.x, cyy=dk.y+dk.h*(0.34+idx*0.16)-lift;
+      var pw=W*p.w, ph2=H*p.h*0.72;
       S.save();
-      S.translate(W*p.x, dk.y-H*0.004-lift);
-      S.rotate(p.rot+flap);
-      S.fillStyle='rgba(242,238,226,.92)';
-      S.fillRect(-W*p.w/2,-H*p.h/2,W*p.w,H*p.h);
-      S.strokeStyle='rgba(180,176,160,.6)';S.lineWidth=1;
-      S.strokeRect(-W*p.w/2,-H*p.h/2,W*p.w,H*p.h);
-      S.strokeStyle='rgba(120,116,104,.45)';
+      S.translate(cx,cyy);
+      S.rotate(p.rot*0.5+flap);
+      S.fillStyle='rgba(242,238,226,.95)';
+      S.beginPath();
+      S.moveTo(-pw/2, -ph2*0.5);
+      S.lineTo(pw/2, -ph2*0.62);
+      S.lineTo(pw/2*0.96, ph2*0.5);
+      S.lineTo(-pw/2*0.96, ph2*0.62);
+      S.closePath();S.fill();
+      S.strokeStyle='rgba(170,164,148,.65)';S.lineWidth=1;S.stroke();
+      S.strokeStyle='rgba(120,116,104,.4)';
       for(var ln=0;ln<3;ln++){
-        var ly=-H*p.h/2+H*p.h*0.28+ln*(H*p.h*0.2);
-        S.beginPath();S.moveTo(-W*p.w*0.36,ly);S.lineTo(W*p.w*0.36,ly);S.stroke();
+        var ly=-ph2*0.18+ln*(ph2*0.24);
+        S.beginPath();S.moveTo(-pw*0.34,ly);S.lineTo(pw*0.34,ly-2);S.stroke();
       }
       S.restore();
     });
+
+    /* a closed book and a glass on the desk */
+    var bkx=W*0.20, bky=dk.y+dk.h*0.42;
+    S.fillStyle='#5a2f2a';
+    rr2(bkx-W*0.055,bky-H*0.012,W*0.11,H*0.030,2);S.fill();
+    S.fillStyle='#efe8d6';
+    rr2(bkx-W*0.050,bky-H*0.008,W*0.100,H*0.020,1);S.fill();
+    S.strokeStyle='rgba(40,20,14,.5)';S.lineWidth=1;
+    rr2(bkx-W*0.055,bky-H*0.012,W*0.11,H*0.030,2);S.stroke();
+    /* glass with water */
+    var glx=W*0.34, gly=dk.y+dk.h*0.30;
+    S.fillStyle='rgba(200,225,235,.35)';
+    rr2(glx-W*0.012,gly-H*0.030,W*0.024,H*0.055,2);S.fill();
+    S.fillStyle='rgba(150,200,220,.55)';
+    rr2(glx-W*0.010,gly-H*0.006,W*0.020,H*0.028,1);S.fill();
+    S.strokeStyle='rgba(220,238,244,.5)';S.lineWidth=1;
+    rr2(glx-W*0.012,gly-H*0.030,W*0.024,H*0.055,2);S.stroke();
 
     /* wind lines from the fan when spinning */
     if(speed>0){
