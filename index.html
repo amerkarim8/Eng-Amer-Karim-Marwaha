@@ -130,9 +130,9 @@
     motes=[];
     for(var i=0;i<16;i++)motes.push({x:Math.random(),y:Math.random(),v:0.0004+Math.random()*0.001,a:0.03+Math.random()*0.10});
     papers=[
-      {x:0.20,y:0.74,w:0.11,h:0.055,rot:-0.12,ph:0.4},
-      {x:0.30,y:0.80,w:0.09,h:0.045,rot:0.18,ph:1.7},
-      {x:0.13,y:0.86,w:0.10,h:0.05,rot:0.06,ph:3.1}
+      {x:0.22,y:0.74,w:0.10,h:0.050,rot:-0.12,ph:0.4},
+      {x:0.33,y:0.80,w:0.085,h:0.042,rot:0.18,ph:1.7},
+      {x:0.12,y:0.86,w:0.095,h:0.046,rot:0.06,ph:3.1}
     ];
   }
 
@@ -140,7 +140,7 @@
     var W=cv._w,H=cv._h;
     return {W:W,H:H,
       wallY:H*0.62,
-      desk:{x:W*0.50,y:H*0.70,w:W*0.72,h:H*0.10},
+      desk:{x:W*0.50,y:H*0.70,w:W*1.04,h:H*0.13},
       fan:{x:W*0.58,y:H*0.44,r:Math.min(W*0.105,H*0.21)},
       knob:{x:W*0.58+Math.min(W*0.105,H*0.21)*1.05,y:H*0.56,r:Math.min(W*0.020,H*0.040)}
     };
@@ -171,11 +171,11 @@
 
     /* lamp glow from the right */
     var lx=W*0.90, ly=H*0.06;
-    var lamp=S.createRadialGradient(lx,ly,8,lx,ly,H*1.0);
-    lamp.addColorStop(0,'rgba(255,232,180,.42)');
-    lamp.addColorStop(0.4,'rgba(255,226,170,.13)');
+    var lamp=S.createRadialGradient(lx,ly,8,lx,ly,H*0.95);
+    lamp.addColorStop(0,'rgba(255,232,180,.40)');
+    lamp.addColorStop(0.45,'rgba(255,226,170,.11)');
     lamp.addColorStop(1,'rgba(255,226,170,0)');
-    S.fillStyle=lamp;S.fillRect(0,0,W,H);
+    S.fillStyle=lamp;S.fillRect(0,0,W,G.wallY);
 
     /* desk */
     var dk=G.desk;
@@ -192,6 +192,12 @@
       var gy=dk.y+dk.h*(g/7);
       S.beginPath();S.moveTo(dk.x-dk.w/2,gy);S.lineTo(dk.x+dk.w/2,gy+1);S.stroke();
     }
+    /* warm pool of lamp light on the desk surface */
+    var pool=S.createRadialGradient(W*0.88,dk.y+dk.h*0.5,4,W*0.88,dk.y+dk.h*0.5,W*0.42);
+    pool.addColorStop(0,'rgba(255,226,168,.30)');
+    pool.addColorStop(1,'rgba(255,226,168,0)');
+    S.fillStyle=pool;S.fillRect(0,dk.y,W,dk.h);
+
     /* floor under the desk */
     var fl=S.createLinearGradient(0,dk.y+dk.h,0,H);
     fl.addColorStop(0,'#3a2b1c');fl.addColorStop(1,'#1b130c');
@@ -310,7 +316,7 @@
     });
 
     /* a closed book and a glass on the desk */
-    var bkx=W*0.20, bky=dk.y+dk.h*0.42;
+    var bkx=W*0.085, bky=dk.y+dk.h*0.40;
     S.fillStyle='#5a2f2a';
     rr2(bkx-W*0.055,bky-H*0.012,W*0.11,H*0.030,2);S.fill();
     S.fillStyle='#efe8d6';
@@ -318,7 +324,7 @@
     S.strokeStyle='rgba(40,20,14,.5)';S.lineWidth=1;
     rr2(bkx-W*0.055,bky-H*0.012,W*0.11,H*0.030,2);S.stroke();
     /* glass with water */
-    var glx=W*0.34, gly=dk.y+dk.h*0.30;
+    var glx=W*0.43, gly=dk.y+dk.h*0.28;
     S.fillStyle='rgba(200,225,235,.35)';
     rr2(glx-W*0.012,gly-H*0.030,W*0.024,H*0.055,2);S.fill();
     S.fillStyle='rgba(150,200,220,.55)';
