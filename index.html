@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eng Amer Karim — مروحة | مروحة مكتب بالليل</title>
+<meta name="description" content="مروحة مكتب على ترابيزة بالليل: لفّ الزرار فالريشة تلف والورق يترفرف. مشروع تفاعلي من Amer Karim.">
+<style>
+  :root{--ink:#f5efe3;--dim:#b8b1a2;--gold:#e7c47f;--line:#2a2f36}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:#06080b;color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.85;-webkit-font-smoothing:antialiased}
+  header.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:rgba(6,8,11,.85);backdrop-filter:blur(9px);border-bottom:1px solid var(--line)}
+  .brand{font-weight:700;letter-spacing:.4px}
+  .brand small{display:block;font-weight:400;color:var(--dim);font-size:11px;letter-spacing:0}
+  nav{display:flex;gap:6px;flex-wrap:wrap}
+  nav button{background:transparent;border:1px solid transparent;color:var(--dim);padding:6px 11px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+  nav button:hover{color:var(--ink);border-color:var(--line)}
+  nav button.on{background:var(--gold);color:#1b1608;font-weight:700}
+  main{max-width:1040px;margin:0 auto;padding:22px 18px 70px}
+  section{display:none;animation:fade .35s ease}
+  section.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  h1{font-size:clamp(26px,5vw,40px);margin:8px 0 4px;letter-spacing:-.5px}
+  h2{font-size:clamp(19px,3.4vw,26px);margin:26px 0 8px}
+  p.lead{color:var(--dim);margin:0 0 16px;max-width:64ch}
+  .muted{color:var(--dim);font-size:14px}
+  .stage{position:relative;border-radius:16px;overflow:hidden;border:1px solid #2a3038;box-shadow:0 18px 44px rgba(0,0,0,.6)}
+  #scene{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+  #scene.turning{cursor:grabbing}
+  .hud{position:absolute;inset-inline-start:12px;bottom:10px;display:flex;gap:8px;flex-wrap:wrap;font-size:12px}
+  .hud span{background:rgba(6,8,11,.74);border:1px solid #333a43;padding:4px 10px;border-radius:999px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  button.act{background:#1d232a;border:1px solid #39424c;color:var(--ink);padding:9px 15px;border-radius:10px;font:inherit;font-size:14px;cursor:pointer}
+  button.act:hover{border-color:var(--gold);color:#fff}
+  button.act.primary{background:var(--gold);color:#1b1608;border-color:var(--gold);font-weight:700}
+  button.act:disabled{opacity:.45;cursor:not-allowed}
+  .list{list-style:none;padding:0;margin:12px 0 0}
+  .list li{border-bottom:1px solid var(--line);padding:9px 2px;display:flex;gap:12px;align-items:baseline}
+  .list .t{color:var(--dim);font-size:12px;min-width:58px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#0f1317}
+  .card h3{margin:0 0 6px;font-size:15px;color:var(--gold)}
+  .card p{margin:0;color:var(--dim);font-size:13.5px}
+  footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:var(--dim);font-size:13px}
+  .toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:86vw;background:#efe6d6;color:#191d22;padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:600;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:60}
+  .toast.on{opacity:1;transform:none}
+  @media (max-width:560px){header.top{padding:10px 12px}nav button{padding:5px 9px;font-size:12px}main{padding:16px 12px 60px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Eng Amer Karim<small>مروحة · أوضة بالليل</small></div>
+  <nav>
+    <button data-go="s-fan" class="on">المروحة</button>
+    <button data-go="s-speed">السرعة</button>
+    <button data-go="s-log">السجل</button>
+    <button data-go="s-about">عن الموقع</button>
+  </nav>
+</header>
+<main>
+  <section id="s-fan" class="on">
+    <h1>مروحة</h1>
+    <p class="lead">مروحة مكتب على ترابيزة في أوضة في نص الليل. لفّ الزرار بإيدك — الريشة تلف أسرع، الورق على الترابيزة يترفرف، والعدّاد بيحسب اللفات من السرعة والوقت.</p>
+    <div class="stage">
+      <canvas id="scene" width="1040" height="520" aria-label="مروحة مكتب على ترابيزة بالليل"></canvas>
+      <div class="hud">
+        <span id="hudSpeed">السرعة: 0</span>
+        <span id="hudRpm">اللفات/دقيقة: 0</span>
+        <span id="hudRevs">لفات: 0</span>
+      </div>
+    </div>
+    <div class="row">
+      <button class="act primary" id="btnUp">زوّد السرعة</button>
+      <button class="act" id="btnDown">قلّل السرعة</button>
+      <button class="act" id="btnOff">اقفل المروحة</button>
+      <button class="act" id="btnSound">شغّل الصوت</button>
+    </div>
+    <p class="muted" id="hint">اسحب الزرار (تحت الريشة على يمين المروحة) لفوق تزوّد، ولتحت تقلّل. السرعة من ٠ لـ٣.</p>
+  </section>
+  <section id="s-speed">
+    <h1>السرعة</h1>
+    <p class="lead">كل درجة سرعة ليها عدد لفات في الدقيقة، والعدّاد بيجمع منها.</p>
+    <div class="cards">
+      <div class="card"><h3>الدرجات</h3><p>درجة ١ = ٣٢٠ لفة/دقيقة، درجة ٢ = ٦٤٠، درجة ٣ = ٩٦٠.</p></div>
+      <div class="card"><h3>العدّاد</h3><p>اللفات = (اللفات/دقيقة ÷ ٦٠) × الثواني اللي المروحة لفت فيها فعلاً.</p></div>
+      <div class="card"><h3>الأرقام</h3><p>السرعة واللفات/دقيقة والعدّاد كلهم من نفس الحالة اللي بترسم الريشة.</p></div>
+    </div>
+  </section>
+  <section id="s-log">
+    <h1>السجل</h1>
+    <p class="lead">كل تغيير سرعة بيتكتب هنا بالوقت واللفات الحقيقية في اللحظة دي.</p>
+    <p class="muted" id="logCount">سطور السجل: 0</p>
+    <ul class="list" id="logList"><li class="muted" id="logEmpty">لسه ما شغّلتش المروحة.</li></ul>
+    <div class="row"><button class="act" id="btnWipe">امسح السجل</button></div>
+  </section>
+  <section id="s-about">
+    <h1>عن الموقع</h1>
+    <p class="lead">الموقع ده HTML و CSS و JavaScript بس، من غير مكتبات ومن غير صور. الأوضة والترابيزة والمروحة والورق كله مرسوم على canvas.</p>
+    <p class="muted">عمل: Eng Amer Karim.</p>
+    <div class="cards">
+      <div class="card"><h3>ليه مروحة؟</h3><p>لأن صوت المروحة في الليل هو السبب إن الواحد بينام، والورق اللي بيترفرف على الترابيزة هو آخر حاجة بيشوفها.</p></div>
+      <div class="card"><h3>إزاي بيشتغل</h3><p>الزرار بيدّي درجة، والدرجة بتدّي سرعة، والسرعة بتدّي زاوية للريشة كل فريم ولفات للعدّاد.</p></div>
+      <div class="card"><h3>الأرقام</h3><p>السرعة والعدّاد والسجل بيقروا من نفس الحالة.</p></div>
+    </div>
+    <footer>Eng Amer Karim — مروحة. اتعمل بإيد، من غير صور ولا قوالب.</footer>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id);};
+  var RPM=[0,320,640,960];
+  var speed=0, revs=0, bladeAng=0, log=[], soundOn=false, dragging=false, dragStartY=0, speedStart=0;
+  var AC=null, master=null, airNode=null, airGain=null, airFilter=null;
+  var cv=$('scene'), S=cv.getContext('2d'), t=0, motes=[], papers=[];
+
+  function toast(m){var el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(toast._h);toast._h=setTimeout(function(){el.classList.remove('on');},1600);}
+  function clock(){var d=new Date(),h=d.getHours(),m=d.getMinutes();return (h<10?'0':'')+h+':'+(m<10?'0':'')+m;}
+
+  function resize(){
+    var w=cv.clientWidth||1040;
+    var h=Math.max(340,Math.min(560,Math.round(w*0.5)));
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px';
+    S.setTransform(dpr,0,0,dpr,0,0);
+    cv._w=w; cv._h=h;
+    motes=[];
+    for(var i=0;i<16;i++)motes.push({x:Math.random(),y:Math.random(),v:0.0004+Math.random()*0.001,a:0.03+Math.random()*0.10});
+    papers=[
+      {x:0.20,y:0.74,w:0.11,h:0.055,rot:-0.12,ph:0.4},
+      {x:0.30,y:0.80,w:0.09,h:0.045,rot:0.18,ph:1.7},
+      {x:0.13,y:0.86,w:0.10,h:0.05,rot:0.06,ph:3.1}
+    ];
+  }
+
+  function geo(){
+    var W=cv._w,H=cv._h;
+    return {W:W,H:H,
+      wallY:H*0.62,
+      desk:{x:W*0.50,y:H*0.70,w:W*0.72,h:H*0.10},
+      fan:{x:W*0.58,y:H*0.44,r:Math.min(W*0.105,H*0.21)},
+      knob:{x:W*0.58+Math.min(W*0.105,H*0.21)*1.05,y:H*0.56,r:Math.min(W*0.020,H*0.040)}
+    };
+  }
+
+  function rr2(x,y,w,h,r){S.beginPath();S.moveTo(x+r,y);S.arcTo(x+w,y,x+w,y+h,r);S.arcTo(x+w,y+h,x,y+h,r);S.arcTo(x,y+h,x,y,r);S.arcTo(x,y,x+w,y,r);S.closePath();}
+
+  function draw(){
+    var G=geo(), W=G.W, H=G.H; t+=0.016;
+
+    /* wall */
+    var wall=S.createLinearGradient(0,0,0,G.wallY);
+    wall.addColorStop(0,'#232a30');wall.addColorStop(0.55,'#2c343b');wall.addColorStop(1,'#1d2328');
+    S.fillStyle=wall;S.fillRect(0,0,W,G.wallY);
+    /* a window with night outside on the left */
+    var wx=W*0.12, wy=H*0.10, ww=W*0.20, wh=H*0.26;
+    S.fillStyle='#0a1520';S.fillRect(wx-4,wy-4,ww+8,wh+8);
+    var night=S.createLinearGradient(0,wy,0,wy+wh);
+    night.addColorStop(0,'#0b1a2a');night.addColorStop(1,'#15303f');
+    S.fillStyle=night;S.fillRect(wx,wy,ww,wh);
+    for(var st=0;st<12;st++){
+      S.fillStyle='rgba(255,250,235,'+(0.2+0.4*Math.abs(Math.sin(t*0.6+st))).toFixed(2)+')';
+      S.fillRect(wx+((st*41)%ww), wy+((st*57)%(wh*0.7)), 1.4, 1.4);
+    }
+    S.strokeStyle='rgba(220,232,238,.35)';S.lineWidth=2;
+    S.beginPath();S.moveTo(wx+ww/2,wy);S.lineTo(wx+ww/2,wy+wh);S.stroke();
+    S.beginPath();S.moveTo(wx,wy+wh/2);S.lineTo(wx+ww,wy+wh/2);S.stroke();
+
+    /* lamp glow from the right */
+    var lx=W*0.90, ly=H*0.06;
+    var lamp=S.createRadialGradient(lx,ly,8,lx,ly,H*1.0);
+    lamp.addColorStop(0,'rgba(255,232,180,.42)');
+    lamp.addColorStop(0.4,'rgba(255,226,170,.13)');
+    lamp.addColorStop(1,'rgba(255,226,170,0)');
+    S.fillStyle=lamp;S.fillRect(0,0,W,H);
+
+    /* desk */
+    var dk=G.desk;
+    S.fillStyle='rgba(0,0,0,.45)';
+    S.beginPath();S.ellipse(dk.x,dk.y+dk.h+H*0.02,dk.w*0.52,H*0.016,0,0,6.284);S.fill();
+    var wood=S.createLinearGradient(0,dk.y,0,dk.y+dk.h);
+    wood.addColorStop(0,'#8a5c34');wood.addColorStop(0.3,'#6b4526');wood.addColorStop(1,'#3d2613');
+    S.fillStyle=wood;
+    rr2(dk.x-dk.w/2,dk.y,dk.w,dk.h,4);S.fill();
+    S.strokeStyle='rgba(24,14,6,.6)';S.lineWidth=1.4;S.stroke();
+    /* wood grain */
+    S.strokeStyle='rgba(40,24,10,.25)';S.lineWidth=1;
+    for(var g=0;g<7;g++){
+      var gy=dk.y+dk.h*(g/7);
+      S.beginPath();S.moveTo(dk.x-dk.w/2,gy);S.lineTo(dk.x+dk.w/2,gy+1);S.stroke();
+    }
+    /* floor under the desk */
+    var fl=S.createLinearGradient(0,dk.y+dk.h,0,H);
+    fl.addColorStop(0,'#3a2b1c');fl.addColorStop(1,'#1b130c');
+    S.fillStyle=fl;S.fillRect(0,dk.y+dk.h,W,H-dk.y-dk.h);
+    /* legs */
+    S.fillStyle='#2e1d0f';
+    S.fillRect(dk.x-dk.w*0.44,dk.y+dk.h,Math.max(5,W*0.010),H-dk.y-dk.h);
+    S.fillRect(dk.x+dk.w*0.42,dk.y+dk.h,Math.max(5,W*0.010),H-dk.y-dk.h);
+
+    /* ------- the fan ------- */
+    var f=G.fan;
+    /* stand */
+    var standG=S.createLinearGradient(f.x-6,0,f.x+6,0);
+    standG.addColorStop(0,'#5b6167');standG.addColorStop(0.5,'#9aa2a8');standG.addColorStop(1,'#4d5358');
+    S.fillStyle=standG;
+    S.fillRect(f.x-Math.max(3,W*0.005), f.y+f.r*0.5, Math.max(6,W*0.010), (dk.y)-(f.y+f.r*0.5));
+    /* base */
+    S.fillStyle='#3f464b';
+    S.beginPath();S.ellipse(f.x,dk.y,f.r*0.55,H*0.016,0,0,6.284);S.fill();
+    S.strokeStyle='rgba(20,24,26,.6)';S.lineWidth=1.2;
+    S.beginPath();S.ellipse(f.x,dk.y,f.r*0.55,H*0.016,0,0,6.284);S.stroke();
+
+    /* blades (behind the grille) */
+    S.save();
+    S.translate(f.x,f.y);
+    var blur=speed*0.05;
+    for(var b=0;b<3;b++){
+      var ba=bladeAng+b*(Math.PI*2/3);
+      S.save();
+      S.rotate(ba);
+      var bg2=S.createLinearGradient(0,0,0,-f.r*0.92);
+      bg2.addColorStop(0,'rgba(190,200,206,.55)');
+      bg2.addColorStop(1,'rgba(232,240,244,'+(0.55+speed*0.10).toFixed(2)+')');
+      S.fillStyle=bg2;
+      S.beginPath();
+      S.moveTo(0,-f.r*0.12);
+      S.quadraticCurveTo(f.r*0.34,-f.r*0.55, f.r*0.10,-f.r*0.94);
+      S.quadraticCurveTo(-f.r*0.10,-f.r*0.72, 0,-f.r*0.12);
+      S.closePath();S.fill();
+      S.strokeStyle='rgba(120,130,136,.45)';S.lineWidth=1;S.stroke();
+      S.restore();
+    }
+    /* motion blur disc when spinning */
+    if(speed>0){
+      S.beginPath();
+      S.fillStyle='rgba(220,230,236,'+(0.06+speed*0.03).toFixed(3)+')';
+      S.arc(0,0,f.r*0.94,0,6.284);S.fill();
+    }
+    S.restore();
+
+    /* hub */
+    S.fillStyle='#8d959b';
+    S.beginPath();S.arc(f.x,f.y,f.r*0.20,0,6.284);S.fill();
+    S.strokeStyle='rgba(40,44,48,.6)';S.lineWidth=1.2;S.stroke();
+
+    /* wire grille */
+    S.strokeStyle='rgba(200,210,216,.35)';S.lineWidth=1;
+    for(var gr=0;gr<5;gr++){
+      S.beginPath();S.arc(f.x,f.y,f.r*(0.35+gr*0.16),0,6.284);S.stroke();
+    }
+    for(var gs=0;gs<12;gs++){
+      var ga=gs*(Math.PI/6);
+      S.beginPath();
+      S.moveTo(f.x+Math.cos(ga)*f.r*0.20, f.y+Math.sin(ga)*f.r*0.20);
+      S.lineTo(f.x+Math.cos(ga)*f.r, f.y+Math.sin(ga)*f.r);
+      S.stroke();
+    }
+    /* cage rim */
+    S.strokeStyle='#b9c1c7';S.lineWidth=Math.max(3,W*0.006);
+    S.beginPath();S.arc(f.x,f.y,f.r,0,6.284);S.stroke();
+
+    /* speed knob */
+    var k=G.knob;
+    S.fillStyle='#2a2f33';
+    S.beginPath();S.arc(k.x,k.y,k.r*1.25,0,6.284);S.fill();
+    var kg=S.createRadialGradient(k.x-k.r*0.4,k.y-k.r*0.4,k.r*0.1,k.x,k.y,k.r);
+    kg.addColorStop(0,'#e9eef1');kg.addColorStop(0.7,'#b4bcc1');kg.addColorStop(1,'#767e83');
+    S.fillStyle=kg;
+    S.beginPath();S.arc(k.x,k.y,k.r,0,6.284);S.fill();
+    var ka=-2.3+(speed/3)*2.6;
+    S.strokeStyle='#c0392b';S.lineWidth=Math.max(2,W*0.0035);S.lineCap='round';
+    S.beginPath();S.moveTo(k.x,k.y);
+    S.lineTo(k.x+Math.cos(ka)*k.r*0.82, k.y+Math.sin(ka)*k.r*0.82);S.stroke();
+    /* speed marks */
+    S.fillStyle='rgba(230,236,240,.55)';
+    S.font=Math.max(8,W*0.011)+'px "Segoe UI",Tahoma,sans-serif';
+    S.textAlign='center';
+    for(var m=0;m<4;m++){
+      var ma=-2.3+(m/3)*2.6;
+      S.fillText(String(m), k.x+Math.cos(ma)*k.r*1.55, k.y+Math.sin(ma)*k.r*1.55+3);
+    }
+
+    /* papers fluttering on the desk */
+    papers.forEach(function(p,idx){
+      var flap=Math.sin(t*(2+speed*2.2)+p.ph)*(speed*0.10);
+      var lift=speed*H*0.008*Math.abs(Math.sin(t*(3+speed)+p.ph));
+      S.save();
+      S.translate(W*p.x, dk.y-H*0.004-lift);
+      S.rotate(p.rot+flap);
+      S.fillStyle='rgba(242,238,226,.92)';
+      S.fillRect(-W*p.w/2,-H*p.h/2,W*p.w,H*p.h);
+      S.strokeStyle='rgba(180,176,160,.6)';S.lineWidth=1;
+      S.strokeRect(-W*p.w/2,-H*p.h/2,W*p.w,H*p.h);
+      S.strokeStyle='rgba(120,116,104,.45)';
+      for(var ln=0;ln<3;ln++){
+        var ly=-H*p.h/2+H*p.h*0.28+ln*(H*p.h*0.2);
+        S.beginPath();S.moveTo(-W*p.w*0.36,ly);S.lineTo(W*p.w*0.36,ly);S.stroke();
+      }
+      S.restore();
+    });
+
+    /* wind lines from the fan when spinning */
+    if(speed>0){
+      S.strokeStyle='rgba(200,225,240,'+(0.10+speed*0.05).toFixed(3)+')';
+      S.lineWidth=1.4;
+      for(var wl=0;wl<7;wl++){
+        var wy2=f.y-f.r*0.7+wl*(f.r*0.24);
+        var off=((t*(0.6+speed*0.5)+wl*0.3)%1);
+        S.beginPath();
+        S.moveTo(f.x-f.r*1.1-off*W*0.05, wy2);
+        S.lineTo(f.x-f.r*1.5-off*W*0.05, wy2+Math.sin(t*2+wl)*2);
+        S.stroke();
+      }
+    }
+
+    /* dust motes */
+    motes.forEach(function(m,idx){
+      m.y-=m.v; m.x+=Math.sin(t*0.5+idx)*0.0005;
+      if(m.y<-0.02){m.y=1;m.x=Math.random();}
+      S.beginPath();S.fillStyle='rgba(255,236,190,'+m.a.toFixed(3)+')';
+      S.arc(m.x*W,m.y*H,1.1,0,6.284);S.fill();
+    });
+
+    /* physics */
+    var dt=1/60;
+    var rpm=RPM[speed];
+    if(speed>0){
+      bladeAng += (rpm/60)*Math.PI*2*dt*0.35;
+      revs += (rpm/60)*dt;
+    }
+    updateCounts();
+    requestAnimationFrame(draw);
+  }
+
+  function updateCounts(){
+    var rpm=RPM[speed];
+    $('hudSpeed').textContent='السرعة: '+speed;
+    $('hudRpm').textContent='اللفات/دقيقة: '+rpm;
+    $('hudRevs').textContent='لفات: '+Math.floor(revs);
+    $('logCount').textContent='سطور السجل: '+log.length;
+  }
+  function addLog(txt){ log.push({at:clock(),txt:txt}); renderLog(); }
+  function renderLog(){
+    var ul=$('logList'); ul.innerHTML='';
+    if(!log.length){
+      var li=document.createElement('li');li.className='muted';li.textContent='لسه ما شغّلتش المروحة.';ul.appendChild(li);
+    }else{
+      log.slice().reverse().forEach(function(e){
+        var li=document.createElement('li');
+        var a=document.createElement('span');a.className='t';a.textContent=e.at;
+        var b=document.createElement('span');b.textContent=e.txt;
+        li.appendChild(a);li.appendChild(b);ul.appendChild(li);
+      });
+    }
+    updateCounts();
+  }
+
+  function setSpeed(v,quiet){
+    var nv=Math.max(0,Math.min(3,Math.round(v)));
+    if(nv===speed && !quiet) return;
+    speed=nv;
+    if(airGain&&airFilter){
+      airGain.gain.value=0.008+speed*0.020;
+      airFilter.frequency.value=300+speed*420;
+    }
+    updateCounts();
+  }
+
+  /* ---------- pointer ---------- */
+  function pt(ev){
+    var r=cv.getBoundingClientRect();
+    return {x:(ev.clientX-r.left)*(cv._w/r.width), y:(ev.clientY-r.top)*(cv._h/r.height)};
+  }
+  cv.addEventListener('pointerdown',function(ev){
+    var G=geo(), p=pt(ev);
+    var d=Math.hypot(p.x-G.knob.x,p.y-G.knob.y);
+    if(d>G.knob.r*2.0) return;
+    dragging=true; cv.classList.add('turning');
+    speedStart=speed; dragStartY=p.y;
+    try{cv.setPointerCapture(ev.pointerId);}catch(e){}
+    ev.preventDefault();
+  });
+  cv.addEventListener('pointermove',function(ev){
+    if(!dragging)return;
+    var p=pt(ev), G=geo();
+    setSpeed(speedStart+(dragStartY-p.y)/(G.H*0.10), true);
+    ev.preventDefault();
+  });
+  function stopDrag(){
+    if(!dragging)return;
+    dragging=false; cv.classList.remove('turning');
+    addLog('السرعة '+speed+' ('+RPM[speed]+' لفة/دقيقة) — لفات '+Math.floor(revs));
+    fanClick();
+    toast('السرعة '+speed);
+  }
+  cv.addEventListener('pointerup',stopDrag);
+  cv.addEventListener('pointercancel',stopDrag);
+  cv.addEventListener('pointerleave',stopDrag);
+
+  /* ---------- sound ---------- */
+  function ensureAudio(){
+    if(AC)return true;
+    var C=window.AudioContext||window.webkitAudioContext; if(!C)return false;
+    AC=new C(); master=AC.createGain(); master.gain.value=0.4; master.connect(AC.destination); return true;
+  }
+  function fanClick(){
+    if(!soundOn||!ensureAudio())return;
+    var now=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();
+    o.type='square';o.frequency.setValueAtTime(420,now);
+    o.frequency.exponentialRampToValueAtTime(180,now+0.08);
+    g.gain.setValueAtTime(0.0001,now);
+    g.gain.exponentialRampToValueAtTime(0.025,now+0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001,now+0.1);
+    o.connect(g);g.connect(master);o.start(now);o.stop(now+0.12);
+  }
+  function startAir(){
+    if(!soundOn||!ensureAudio()||airNode)return;
+    var buf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate), d=buf.getChannelData(0);
+    for(var i=0;i<d.length;i++){ d[i]=(Math.random()*2-1)*0.35; }
+    var src=AC.createBufferSource(); src.buffer=buf; src.loop=true;
+    airFilter=AC.createBiquadFilter(); airFilter.type='lowpass'; airFilter.frequency.value=300+speed*420;
+    airGain=AC.createGain(); airGain.gain.value=0.008+speed*0.020;
+    src.connect(airFilter);airFilter.connect(airGain);airGain.connect(master);src.start();
+    airNode={src:src};
+  }
+  function stopAir(){ if(!airNode)return; try{airNode.src.stop();}catch(e){} airNode=null; airGain=null; airFilter=null; }
+
+  /* ---------- wiring ---------- */
+  document.querySelectorAll('nav button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on');});
+      document.querySelectorAll('section').forEach(function(s){s.classList.remove('on');});
+      b.classList.add('on');
+      var el=$(b.getAttribute('data-go')); if(el)el.classList.add('on');
+    });
+  });
+  $('btnUp').addEventListener('click',function(){
+    setSpeed(speed+1);
+    addLog('السرعة '+speed+' ('+RPM[speed]+' لفة/دقيقة) — لفات '+Math.floor(revs));
+    fanClick();
+  });
+  $('btnDown').addEventListener('click',function(){
+    setSpeed(speed-1);
+    addLog('السرعة '+speed+' ('+RPM[speed]+' لفة/دقيقة) — لفات '+Math.floor(revs));
+    fanClick();
+  });
+  $('btnOff').addEventListener('click',function(){
+    speed=0;
+    if(airGain&&airFilter){airGain.gain.value=0.008;airFilter.frequency.value=300;}
+    addLog('قفلت المروحة — لفات '+Math.floor(revs));
+    updateCounts(); toast('المروحة اتقفلت');
+  });
+  $('btnWipe').addEventListener('click',function(){ log=[]; renderLog(); toast('السجل اتمسح'); });
+  $('btnSound').addEventListener('click',function(){
+    soundOn=!soundOn;
+    if(soundOn){ensureAudio();startAir();this.textContent='اقفل الصوت';toast('الصوت شغّال');}
+    else{stopAir();this.textContent='شغّل الصوت';toast('الصوت وقف');}
+  });
+
+  renderLog(); resize();
+  window.addEventListener('resize',resize);
+  draw();
+
+  window.__marwaha={
+    state:function(){
+      var num=function(id){return +((($(id).textContent.match(/-?\d+(\.\d+)?/)||['0'])[0]));};
+      return {
+        speed:speed, hudSpeed:num('hudSpeed'),
+        rpm:RPM[speed], hudRpm:num('hudRpm'),
+        revs:+revs.toFixed(2), hudRevs:num('hudRevs'),
+        logRows:$('logList').querySelectorAll('li').length,
+        logEntries:log.length, logCount:num('logCount')
+      };
+    }
+  };
+})();
+
+</script>
+</body>
+</html>
